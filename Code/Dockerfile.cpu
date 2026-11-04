@@ -1,0 +1,30 @@
+# CPU version
+FROM python:3.9
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    libvips-dev \
+    libgl1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY openseadragon/ /app/openseadragon/
+
+COPY Code/requirements.txt Code/index_temp.html Code/process.sh Code/ImageInfer.py Code/TopContacts.py Code/CasevControl.py Code/Model.py Code/CellConPro.pth /app
+
+RUN chmod +x process.sh
+
+RUN pip install --upgrade pip setuptools wheel
+
+RUN pip install "flit_core<4"
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+RUN pip install torch==2.2.1 torchvision==0.17.1 --index-url https://download.pytorch.org/whl/cpu
+
+EXPOSE 8001
+
+CMD ["bash", "-c", "bash process.sh"]
+
+
+

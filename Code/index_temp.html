@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script type="text/javascript" src="/openseadragon/openseadragon.min.js"></script>
+
+    <style type="text/css">
+        #viewer-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .viewer {
+            flex: 1;
+            position: relative;
+        }
+
+        /* Left viewer: free aspect ratio */
+        #openseadragon1 {
+            width: 100%;
+            height: 450px;
+        }
+
+        /* Right viewer: FORCE SQUARE */
+        #openseadragon2 {
+            width: 450px;
+            height: 450px;
+        }
+
+        .image-label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<div id="viewer-container">
+
+    <!-- Main Viewer -->
+    <div class="viewer">
+        <div id="openseadragon1"></div>
+        <div class="image-label">$IMG_NAME</div>
+    </div>
+
+    <!-- Patch Viewer -->
+    <div class="viewer">
+        <div id="openseadragon2"></div>
+        <div class="image-label" id="patch-label"></div>
+    </div>
+
+</div>
+
+<script type="text/javascript">
+    const viewer1 = OpenSeadragon({
+        id: "openseadragon1",
+        prefixUrl: "/openseadragon/images/",
+        tileSources: "/data/output/$IMG_NAME_inf.dzi",
+
+        maxZoomPixelRatio: 20,
+        zoomPerScroll: 1.2,
+        minZoomImageRatio: 0.5,
+
+        preserveViewport: true
+    });
+
+    const viewer2 = OpenSeadragon({
+        id: "openseadragon2",
+        prefixUrl: "/openseadragon/images/",
+        preserveViewport: false,
+        visibilityRatio: 1.0,
+        constrainDuringPan: true
+    });
+
+    viewer2.open("/data/output/$IMG_NAME_inf.dzi");
+
+    viewer1.addHandler("open", () => {
+        fetch("/data/output/$IMG_NAME_boxes.json")
+            .then(r => r.json())
+            .then(boxes => boxes.forEach(b => addBox(b)));
+    });
+
+    function addBox(b) {
+        const el = document.createElement("div");
+        el.style.border = "2px solid rgba(255,255,255,0.6)";
+        el.style.position = "absolute";
+        el.style.pointerEvents = "auto";
+
+        el.addEventListener("pointerdown", e => {
+            e.stopPropagation();
+            showPatch(b);
+        });
+
+        const rect = viewer1.viewport.imageToViewportRectangle(
+            b.x, b.y, b.w, b.h
+        );
+
+        viewer1.addOverlay({ element: el, location: rect });
+    }
+
+    function showPatch(b) {
+        document.getElementById("patch-label").innerText =
+            "Brightness enhanced Patch: ID " + b.id;
+
+        const rect = viewer2.viewport.imageToViewportRectangle(
+            b.x, b.y, b.w, b.h
+        );
+
+        viewer2.viewport.fitBounds(rect, true);
+
+        viewer2.canvas.style.filter =
+            "brightness($BFACTOR) contrast(1.0)";
+    }
+</script>
+</body>
+</html>
