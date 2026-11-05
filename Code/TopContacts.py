@@ -59,7 +59,7 @@ with open(channelfilename, 'r') as f:
             usechannels.insert(0, count)
             usechannelnames.insert(0, "DNA")
             continue
-        if "DNA" in val or "DAPI" in val or "HOECHST" in val or "HOCHST" in val or "DRAQ" in val or "EMPTY" in val or "BLANK" in val:
+        if "DNA" in val.upper() or "DAPI" in val.upper() or "HOECHST" in val.upper() or "HOCHST" in val.upper() or "DRAQ" in val.upper() or "EMPTY" in val.upper() or "BLANK" in val.upper():
             continue
         if len(corechannels) == 0:
             usechannels.append(count)
