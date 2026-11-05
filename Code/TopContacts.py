@@ -27,6 +27,7 @@ input_dir = subf
 output_dir = subf + "output"
 
 channelfilename = input_dir + "channelNames.txt"
+corechannelfilename = input_dir + "coreChannels.txt"
 Image.MAX_IMAGE_PIXELS = 9000000000000
 
 
@@ -40,21 +41,32 @@ def minmax(arr):
     return (arr - np.min(arr)) / (np.max(arr) - np.min(arr) + 1e-20)
 
 
+corechannels = []
+if Path(corechannelfilename).is_file():
+    with open(corechannelfilename, 'r') as f:
+        for line in f:
+            corechannels.append(line.rstrip().split(" ")[0])
+
+
 usechannels = []
 usechannelnames = []
 count = -1 
 with open(channelfilename, 'r') as f:
     for line in f:
         count += 1
-        val = line.rstrip().split(" ")[0].upper().replace("-","")
+        val = line.rstrip().split(" ")[0]
         if val == DNA and "DNA" not in usechannelnames:
             usechannels.insert(0, count)
             usechannelnames.insert(0, "DNA")
             continue
         if "DNA" in val or "DAPI" in val or "HOECHST" in val or "HOCHST" in val or "DRAQ" in val or "EMPTY" in val or "BLANK" in val:
             continue
-        usechannels.append(count)
-        usechannelnames.append(val)
+        if len(corechannels) == 0:
+            usechannels.append(count)
+            usechannelnames.append(val)
+        elif val in corechannels:
+            usechannels.append(count)
+            usechannelnames.append(val)
 
 
 if torch.backends.mps.is_available(): 
@@ -165,6 +177,11 @@ x, y, kde = x[idx], y[idx], kde[idx]
 combs = [combs[i] for i in idx]
 
 sc = ax.scatter(x, y, c=kde, s=7, cmap='viridis')
+ax.text(
+    0.03, 0.03, f"n = {len(x)}",
+    transform=ax.transAxes,
+    ha="left", va="bottom"
+)
 cbar = fig.colorbar(sc, ax=ax, fraction=0.025, pad=0.01, shrink=0.5)
 cbar.set_label('Density (KDE)', fontsize=12)
 cbar.ax.yaxis.set_label_position('right')

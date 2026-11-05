@@ -42,7 +42,7 @@ count = -1
 with open(channelfilename, 'r') as f:
     for line in f:
         count += 1
-        val = line.rstrip().split(" ")[0].upper().replace("-","")
+        val = line.rstrip().split(" ")[0]
         if val == DNA and usechannelnames[0] != "DNA":
             usechannels[0] = count
             usechannelnames[0] = "DNA"

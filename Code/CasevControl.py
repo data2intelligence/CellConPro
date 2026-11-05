@@ -52,7 +52,7 @@ count = -1
 with open(channelfilename, 'r') as f:
     for line in f:
         count += 1
-        val = line.rstrip().split(" ")[0].upper().replace("-","")
+        val = line.rstrip().split(" ")[0]
         if val == DNA and usechannelnames[0] != "DNA":
             usechannels[0] = count
             usechannelnames[0] = "DNA"
@@ -221,6 +221,10 @@ for i, xd in enumerate(xd_list):
     all_x = np.asarray(xd).ravel()
     x0 = all_x[all_y == 0]
     x1 = all_x[all_y == 1]
+    
+    if i == 0:
+        n_label0 = x0.shape[0]
+        n_label1 = x1.shape[0]
 
     pval = stats.ranksums(x0, x1).pvalue
     dval = cohens_d(x1, x0)
@@ -312,20 +316,20 @@ legend_elements = [
     Patch(
         facecolor=label0_color,
         edgecolor="black",
-        linewidth=1.0,
+	linewidth=1.0,
         alpha=0.8,
-        label=alllabels[0]
+        label=f"{alllabels[0]}\nn={n_label0}"
     ),
     Patch(
         facecolor=label1_color,
         edgecolor="black",
-        linewidth=1.0,
+	linewidth=1.0,
         alpha=0.8,
-        label=alllabels[1]
-    )
+        label=f"{alllabels[1]}\nn={n_label1}"
+    ),
 ]
 
-legend_ax.legend(
+legend = legend_ax.legend(
     handles=legend_elements,
     ncol=2,
     frameon=False,
@@ -334,6 +338,9 @@ legend_ax.legend(
     columnspacing=1.5,
     handletextpad=0.5
 )
+
+for text in legend.get_texts():
+    text.set_multialignment("center")
 
 
 
