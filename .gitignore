@@ -7,5 +7,5 @@ __pycache__/
 *.pkl
 *.pth
 *.out
-/openseadragon/
+*.tar
 /SampleData/

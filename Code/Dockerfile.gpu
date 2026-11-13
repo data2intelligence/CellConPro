@@ -5,6 +5,7 @@ WORKDIR /app
 
 RUN apt-get update && apt-get install -y \
     libvips-dev \
+    libvips-tools \
     libgl1 \
     && rm -rf /var/lib/apt/lists/*
 
@@ -12,7 +13,9 @@ COPY openseadragon/ /app/openseadragon/
 
 COPY Code/requirements.txt Code/index_temp.html Code/process.sh Code/ImageInfer.py Code/TopContacts.py Code/CasevControl.py Code/Model.py Code/CellConPro.pth /app
 
-RUN chmod +x process.sh
+RUN chmod +x process.sh \
+    && mkdir -p /mnt/data \
+    && ln -s /mnt/data /app/data
 
 RUN pip install --upgrade pip setuptools wheel
 

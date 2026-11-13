@@ -1,5 +1,7 @@
 #!/bin/bash
 
+APPTAINER_CLUSTER=true
+
 DATA_DIR="/Users/ghoshroyg2/Desktop/Work/CODEX/Stanford50Markers/CellConProDocker/Data" #Data  directory
 MODE=1                       #1: SINGLE IMAGE SINGLE PAIR 2: FIND TOP CONTACTS 3: CASE vs CONTROL
 
@@ -49,6 +51,25 @@ else
     DOCKER_CMD=$(command -v docker)
 fi
 
+if [[ "$APPTAINER_CLUSTER" == "true" ]]; then
+    SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+    CLUSTER_IMAGE="cellconpro:gpu"
+    CLUSTER_TAR="$SCRIPT_DIR/cellconpro_gpu.tar"
+
+    "$DOCKER_CMD" buildx build \
+        --platform linux/amd64 \
+        -f "$SCRIPT_DIR/Dockerfile.gpu" \
+        -t "$CLUSTER_IMAGE" \
+        --load \
+        "$SCRIPT_DIR/.." || exit $?
+
+    "$DOCKER_CMD" save \
+        -o "$CLUSTER_TAR" \
+        "$CLUSTER_IMAGE" || exit $?
+
+    echo "Cluster image saved to: $CLUSTER_TAR"
+    exit 0
+fi
 
 if command -v nvidia-smi &> /dev/null; then
     echo "NVIDIA GPU detected, using GPU Dockerfile"
@@ -65,30 +86,26 @@ else
 fi
 
 
-if ! $DOCKER_CMD image inspect $IMAGE_TAG > /dev/null 2>&1; then
-    if [ -f "$IMAGE_TAR" ]; then
-        echo "Loading Docker image from $IMAGE_TAR ..."
-        $DOCKER_CMD load -i "$IMAGE_TAR"
-    else
-        echo "Docker image '$IMAGE_TAG' not found, building from $DOCKERFILE ..."
-        $DOCKER_CMD build -f $DOCKERFILE -t $IMAGE_TAG ..
-    fi
-else
-    echo "Docker image '$IMAGE_TAG' already exists. Skipping build."
-fi
+echo "Building Docker image '$IMAGE_TAG' from $DOCKERFILE ..."
+
+"$DOCKER_CMD" build \
+    -f "$DOCKERFILE" \
+    -t "$IMAGE_TAG" \
+    .. || exit 1
+
 
 if  [[ "$MODE" == "1" ]]; then
 	$DOCKER_CMD run $DETACH_FLAG \
       	$GPU_FLAG \
       	-v "$DATA_DIR":/mnt/data \
-      	-p "$PORT":8001 \
+      	-p "$PORT":"$PORT" \
       	-e MODE="$MODE" \
       	-e SCORETHR="$scorethr" \
       	-e RESOLUTION="$resolution" \
       	-e DNA="$DNA" \
       	-e C1="$C1" \
       	-e C2="$C2" \
-      	-e EPORT="$PORT" \
+      	-e CPORT="$PORT" \
       	-e BFACTOR="$bfactor" \
       	--memory="$MEMORY" \
       	$IMAGE_TAG

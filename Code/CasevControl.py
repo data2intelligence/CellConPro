@@ -99,7 +99,7 @@ elif torch.cuda.is_available():
     device = torch.device("cuda") 
 else: 
     device = torch.device("cpu")
-
+print(f"Device: {device}")
 model = loadmodel(modelname,device)
 
 

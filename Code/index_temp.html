@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <script type="text/javascript" src="/openseadragon/openseadragon.min.js"></script>
+    <script type="text/javascript" src="openseadragon/openseadragon.min.js"></script>
 
     <style type="text/css">
         #viewer-container {
@@ -53,8 +53,8 @@
 <script type="text/javascript">
     const viewer1 = OpenSeadragon({
         id: "openseadragon1",
-        prefixUrl: "/openseadragon/images/",
-        tileSources: "/data/output/$IMG_NAME_inf.dzi",
+        prefixUrl: "openseadragon/images/",
+        tileSources: "$IMG_NAME_inf.dzi",
 
         maxZoomPixelRatio: 20,
         zoomPerScroll: 1.2,
@@ -65,16 +65,16 @@
 
     const viewer2 = OpenSeadragon({
         id: "openseadragon2",
-        prefixUrl: "/openseadragon/images/",
+        prefixUrl: "openseadragon/images/",
         preserveViewport: false,
         visibilityRatio: 1.0,
         constrainDuringPan: true
     });
 
-    viewer2.open("/data/output/$IMG_NAME_inf.dzi");
+    viewer2.open("$IMG_NAME_inf.dzi");
 
     viewer1.addHandler("open", () => {
-        fetch("/data/output/$IMG_NAME_boxes.json")
+        fetch("$IMG_NAME_boxes.json")
             .then(r => r.json())
             .then(boxes => boxes.forEach(b => addBox(b)));
     });

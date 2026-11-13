@@ -65,7 +65,7 @@ elif torch.cuda.is_available():
     device = torch.device("cuda") 
 else: 
     device = torch.device("cpu")
-
+print(f"Device: {device}")
 model = loadmodel(modelname,device)
 
 
@@ -149,7 +149,8 @@ with open('/app/index_temp.html', 'r') as file:
     data = file.read()
 data = data.replace("$IMG_NAME", basename)
 data = data.replace("$BFACTOR", bfactor)
-with open('/app/index.html', 'w') as file:
+html_path = os.path.join(output_dir, "index.html")
+with open(html_path, 'w') as file:
     file.write(data)
 
 
