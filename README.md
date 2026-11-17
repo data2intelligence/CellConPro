@@ -34,7 +34,6 @@ Mode 3:
 The local machine directory should have two or more multi-channel tif files, a file channelNames.txt which contains the names of the channels in order and another file labels.txt containing the binary labels of every sample in each row in the format SAMPLE:LABEL. You can use example files from the folder App2 inside downloaded sample data. Please set the resolution variable in dockerrun.sh accordingly. The other variables DNA, C1 and C2 should point to the cell nucleus staining and 2 channel names, present in channelNames.txt (matching with the first word before blank space). The output file casevcontrol.tiff is saved in an output folder in the local machine directory. It shows boxplots comparing the two groups of samples in terms of individual protein marker occurrence probabilities, protein co-occurrence probability, and CellConPro predicted interaction probability, along with the Wilcoxon rank-sum test p-value and Cohen's d effect size for each comparison.  
 
 <br>
-<br>
 
 If you want to run CellConPro in a Docker container on a cluster having a GPU, set USE_CLUSTER=true inside dockerrun.sh and the script will produce an exported archive of the DOCKER image in a .tar file. The .tar can then be run on the cluster using Docker or Apptainer (commonly preferred on shared HPC clusters). 
 
