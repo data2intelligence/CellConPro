@@ -9,7 +9,6 @@ if  [[ "$MODE" == "1" ]]; then
     python ImageInfer.py $SCORETHR $RESOLUTION $DNA $C1 $C2 $BFACTOR
 
     FILE=(/app/data/output/*_inf.tif)
-    FILE="${FILE[0]}"
     BASENAME=$(basename "$FILE" .tif)       
     OUT="/app/data/output/${BASENAME}"      
     vips dzsave "$FILE" "$OUT" --layout dz --suffix .jpg[Q=100]

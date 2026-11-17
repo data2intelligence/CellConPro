@@ -1,15 +1,15 @@
 #!/bin/bash
 
-APPTAINER_CLUSTER=true
+USE_CLUSTER=false
 
-DATA_DIR="/Users/ghoshroyg2/Desktop/Work/CODEX/Stanford50Markers/CellConProDocker/Data" #Data  directory
-MODE=1                       #1: SINGLE IMAGE SINGLE PAIR 2: FIND TOP CONTACTS 3: CASE vs CONTROL
+DATA_DIR="$HOME/Desktop/Work/CODEX/Stanford50Markers/CellConProDocker/Data" #Data  directory
+MODE=1                   #1: SINGLE IMAGE SINGLE PAIR 2: FIND TOP CONTACTS 3: CASE vs CONTROL
 
 
 MEMORY="10g"
 DETACHED=false
 
-resolution=0.754             #ST50-0.754 UPMC-0.377 MmIF-0.274 microns/pixel
+resolution=0.754             #ST50, App1, App2 -0.754 UPMC-0.377 MmIF-0.274 microns/pixel
 
 
 DNA=HOECHST1
@@ -21,8 +21,9 @@ C1=CD8
 C2=CD20
 
 ## For Mode 1
-bfactor=2.0                 #brightness enhancement factor for visualization of contact patch
 PORT=8001
+bfactor=2.0                 #brightness enhancement factor for visualization of contact patch
+
 
 
 
@@ -51,7 +52,7 @@ else
     DOCKER_CMD=$(command -v docker)
 fi
 
-if [[ "$APPTAINER_CLUSTER" == "true" ]]; then
+if [[ "$USE_CLUSTER" == "true" ]]; then
     SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
     CLUSTER_IMAGE="cellconpro:gpu"
     CLUSTER_TAR="$SCRIPT_DIR/cellconpro_gpu.tar"

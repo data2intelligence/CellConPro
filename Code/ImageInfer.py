@@ -1,8 +1,10 @@
 #!/usr/bin/env python3                                                                                                                                                                                                                                                        
 # -*- coding: utf-8 -*-                                                                                                                                                                                                                                                       
 
-modelname = "CellConPro.pth"
+
 subf = '/app/data/'
+
+modelname = "CellConPro.pth"
 patchsizemicrons = 15 
 qthr = 0.999999
 mthr = 0.1
