@@ -23,7 +23,7 @@ Put the trained model CellConPro.pth inside the Code folder. In the same folder,
 
 Mode 1: 
 
-The local machine directory should have one multi-channel tif file and a file channelNames.txt which contains the names of the channels in order. You can use example files from the folders ST50, MmIF or UPMC inside downloaded sample data. Please set the resolution variable in dockerrun.sh accordingly. The other variables DNA, C1 and C2 should point to the cell nucleus staining and 2 channel names, present in channelNames.txt (matching with the first word before blank space). The variable scorethr sets the CellConPro patch score threshold. The output image with the inferred heterotypic contact patches can be viewed in a web browser at http://localhost:<PORT>, where <PORT> is the value of the variable PORT. The variable bfactor is the brightness enhancement factor for visualization of individual patches. The corresponding output files are saved in an output folder in the local machine directory.
+The local machine directory should have one multi-channel tif file and a file channelNames.txt which contains the names of the channels in order. You can use example files from the folders ST50, MmIF or UPMC inside downloaded sample data. Please set the resolution variable in dockerrun.sh accordingly. The other variables DNA, C1 and C2 should point to the cell nucleus staining and 2 channel names, present in channelNames.txt (matching with the first word before blank space). The variable scorethr sets the CellConPro patch score threshold. The output image with the inferred heterotypic contact patches can be viewed in a web browser at `http://localhost:<PORT>`, where `<PORT>` is the value of the variable PORT. The variable bfactor is the brightness enhancement factor for visualization of individual patches. The corresponding output files are saved in an output folder in the local machine directory.
 
 Mode 2:
 
@@ -33,10 +33,14 @@ Mode 3:
 
 The local machine directory should have two or more multi-channel tif files, a file channelNames.txt which contains the names of the channels in order and another file labels.txt containing the binary labels of every sample in each row in the format SAMPLE:LABEL. You can use example files from the folder App2 inside downloaded sample data. Please set the resolution variable in dockerrun.sh accordingly. The other variables DNA, C1 and C2 should point to the cell nucleus staining and 2 channel names, present in channelNames.txt (matching with the first word before blank space). The output file casevcontrol.tiff is saved in an output folder in the local machine directory. It shows boxplots comparing the two groups of samples in terms of individual protein marker occurrence probabilities, protein co-occurrence probability, and CellConPro predicted interaction probability, along with the Wilcoxon rank-sum test p-value and Cohen's d effect size for each comparison.  
 
+<br>
+<br>
+
 If you want to run CellConPro in a Docker container on a cluster having a GPU, set USE_CLUSTER=true inside dockerrun.sh and the script will produce an exported archive of the DOCKER image in a .tar file. The .tar can then be run on the cluster using Docker or Apptainer (commonly preferred on shared HPC clusters). 
 
 To delete the CellConPro container and the image after running, run the script dockerstop.sh.
 
+<br>
 Check process.sh to see how to run CellConPro for each of these modes without Docker. 
 
 ## Contact
