@@ -1,7 +1,6 @@
 #!/usr/bin/env python3                                                                                                                                                                                                                                                        
 # -*- coding: utf-8 -*-                                                                                                                                                                                                                                                       
 
-subf = '/app/data/'
 
 modelname = "CellConPro.pth"
 patchsizemicrons = 15 
@@ -30,20 +29,20 @@ def cohens_d(x, y):
 
 
 
-input_dir = subf
-output_dir = subf + "output"
+input_dir = sys.argv[1] + "/"
+output_dir = input_dir + "output"
 
 channelfilename = input_dir + "channelNames.txt"
 labelfilename = input_dir + "labels.txt"
 Image.MAX_IMAGE_PIXELS = 9000000000000
 
 
-scorethr = float(sys.argv[1])
-patchsize = int(np.round(patchsizemicrons/float(sys.argv[2])))
+scorethr = float(sys.argv[2])
+patchsize = int(np.round(patchsizemicrons/float(sys.argv[3])))
 
-DNA = sys.argv[3]
-C1 = sys.argv[4]
-C2 = sys.argv[5]
+DNA = sys.argv[4]
+C1 = sys.argv[5]
+C2 = sys.argv[6]
 
 
 

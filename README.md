@@ -15,11 +15,24 @@ target="_blank">Link</a>.
 
 ## Dependencies
 
-All required dependencies are included in the Docker image. Docker must be installed and running. If running in Python without Docker, please check Dockerfile and requirements.txt. 
+Docker must be installed and running. All required dependencies are included in the Docker image. If running without Docker, please check Dockerfile and requirements.txt for the list of dependencies. 
 
 ## Tutorial:
 
-Put the trained model CellConPro.pth inside the Code folder. In the same folder, run the script dockerrun.sh to create the Docker image and start a container on your machine to run CellConPro. Please specify your local machine directory mounted into the container in the variable DATA_DIR in dockerrun.sh which must contain the files needed for each of the individual modes, defined by another variable MODE.
+Put the trained model CellConPro.pth inside the Code folder. Please specify your local machine directory to be mounted into the container in the variable DATA_DIR in dockerrun.sh script inside Code folder. 
+
+First, open a terminal on your machine and navigate to the Code directory:
+
+```bash
+cd /path/to/CellConPro/Code
+``` 
+
+To run CellConPro by creating a Docker image and starting a container: 
+
+```bash
+bash dockerrun.sh
+``` 
+The mounted local directory must contain the input files required for the mode CellConPro is run in, defined by the variable MODE inside dockerrun.sh.
 
 Mode 1: 
 
@@ -35,10 +48,14 @@ The local machine directory should have two or more multi-channel tif files, a f
 
 If you want to run CellConPro in a Docker container on a cluster having a GPU, set USE_CLUSTER=true inside dockerrun.sh and the script will produce an exported archive of the DOCKER image in a .tar file. CellConPro can then be run using the .tar file on the cluster with Docker or Apptainer (commonly preferred on shared HPC clusters). 
 
-To delete the CellConPro container and the image after running, run the script dockerstop.sh.
+After running CellConPro, to stop and delete the Docker containers and the image 
+
+```bash
+bash dockerstop.sh
+``` 
 
 <br>
-Check process.sh to see how to run CellConPro for each of these modes without Docker. 
+Check process.sh to get the terminal commands for running CellConPro in either of the 3 modes without Docker.  
 
 ## Contact
 

@@ -2,8 +2,6 @@
 # -*- coding: utf-8 -*-                                                                                                                                                                                                                                                       
 
 
-subf = '/app/data/'
-
 modelname = "CellConPro.pth"
 patchsizemicrons = 15 
 qthr = 0.999999
@@ -20,22 +18,22 @@ import json
 import tifffile as tiff
 from Model import *
 
-input_dir = subf
-output_dir = subf + "output"
+input_dir = sys.argv[1] + "/"
+output_dir = input_dir + "output"
 
 channelfilename = input_dir + "channelNames.txt"
 Image.MAX_IMAGE_PIXELS = 9000000000000
 fnt = cv.FONT_HERSHEY_SIMPLEX
 max_val = 65535
 
-scorethr = float(sys.argv[1])
-patchsize = int(np.round(patchsizemicrons/float(sys.argv[2])))
+scorethr = float(sys.argv[3])
+patchsize = int(np.round(patchsizemicrons/float(sys.argv[4])))
 
-DNA = sys.argv[3]
-C1 = sys.argv[4]
-C2 = sys.argv[5]
+DNA = sys.argv[5]
+C1 = sys.argv[6]
+C2 = sys.argv[7]
 
-bfactor = sys.argv[6]
+bfactor = sys.argv[8]
 
 
 usechannels = [0] * 3
@@ -147,7 +145,7 @@ cv.putText(imgarray, usechannelnames[2], (int(imgarray.shape[1]*0.9),15), fnt, 0
 out_path = os.path.join(output_dir, basename + "_inf.tif")
 tiff.imwrite(out_path,imgarray)
 
-with open('/app/index_temp.html', 'r') as file:
+with open(sys.argv[2], 'r') as file:
     data = file.read()
 data = data.replace("$IMG_NAME", basename)
 data = data.replace("$BFACTOR", bfactor)

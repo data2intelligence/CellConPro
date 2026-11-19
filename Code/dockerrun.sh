@@ -9,7 +9,7 @@ MODE=1                   #1: SINGLE IMAGE SINGLE PAIR 2: FIND TOP CONTACTS 3: CA
 MEMORY="10g"
 DETACHED=false
 
-resolution=0.754             #ST50, App1, App2 -0.754 UPMC-0.377 MmIF-0.274 microns/pixel
+resolution=0.754             #ST50, App1, App2-0.754 UPMC-0.377 MmIF-0.274 microns/pixel
 
 
 DNA=HOECHST1

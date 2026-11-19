@@ -1,7 +1,6 @@
 #!/usr/bin/env python3                                                                                                                                                                                                                                                        
 # -*- coding: utf-8 -*-                                                                                                                                                                                                                                                       
 
-subf = '/app/data/'
 
 modelname = "CellConPro.pth"
 patchsizemicrons = 15 
@@ -24,18 +23,18 @@ import matplotlib.pyplot as plt
 from scipy.stats import gaussian_kde
 from Model import *
 
-input_dir = subf
-output_dir = subf + "output"
+input_dir = sys.argv[1] + "/"
+output_dir = input_dir + "output"
 
 channelfilename = input_dir + "channelNames.txt"
 corechannelfilename = input_dir + "coreChannels.txt"
 Image.MAX_IMAGE_PIXELS = 9000000000000
 
 
-scorethr = float(sys.argv[1])
-patchsize = int(np.round(patchsizemicrons/float(sys.argv[2])))
+scorethr = float(sys.argv[2])
+patchsize = int(np.round(patchsizemicrons/float(sys.argv[3])))
 
-DNA = sys.argv[3]
+DNA = sys.argv[4]
 
 
 def minmax(arr):
