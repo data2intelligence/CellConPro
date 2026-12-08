@@ -30,7 +30,7 @@ If running without Docker, please check Dockerfile and requirements.txt for the 
 - **Set the variables:**
   In the file /path/to/CellConPro/Code/dockerrunM1.sh, please set these variables:
   
-  - DATA_DIR to the local machine data directory to be mounted into the container
+  - DATA_DIR to the local machine data directory to be mounted into the Docker container
   - PORT for the local web viewer
   - scorethr for the CellConPro patch score threshold
   - resolution for pixel resolution of input tif image
@@ -70,7 +70,7 @@ If running without Docker, please check Dockerfile and requirements.txt for the 
 - **Set the variables:**
   In the file /path/to/CellConPro/Code/dockerrunM2.sh, please set these variables:
   
-  - DATA_DIR to the local machine data directory to be mounted into the container
+  - DATA_DIR to the local machine data directory to be mounted into the Docker container
   - scorethr for the CellConPro patch score threshold
   - resolution for pixel resolution of input tif images
   - DNA for cell nucleus staining channel, matching with the word before first blank space in channelNames.txt name
@@ -107,7 +107,7 @@ If running without Docker, please check Dockerfile and requirements.txt for the 
 - **Set the variables:**
   In the file /path/to/CellConPro/Code/dockerrunM3.sh, please set these variables:
   
-  - DATA_DIR to the local machine data directory to be mounted into the container
+  - DATA_DIR to the local machine data directory to be mounted into the Docker container
   - scorethr for the CellConPro patch score threshold
   - resolution for pixel resolution of input tif images
   - DNA, C1 and C2 for one cell nucleus staining and 2 protein marker channels, matching with the word before first blank space in channelNames.txt name
@@ -144,13 +144,13 @@ After downloading this CellConPro folder on a local machine, please download the
   cd /path/to/CellConPro/Code
   ``` 
   
-  To create a DOCKER image and export it as a .tar archive: 
+  To create a Docker image and export it as a .tar archive: 
 
   ```bash
   bash createtar.sh
   ``` 
 
-  Next, transfer the cellconpro_gpu.tar file created in /path/to/CellConPro/Code to the GPU cluster. If Docker is supported, load the image with docker load and run the application using docker run. If Apptainer is supported (commonly preferred on shared HPC clusters), convert the archive to an Apptainer .sif image and run the application using apptainer run. Follow your cluster’s resource allocation and job submission requirements. 
+  Next, transfer the cellconpro_gpu.tar file created in /path/to/CellConPro/Code to the GPU cluster. If Docker is supported, load the image with docker load and run the application using docker run. If Apptainer is supported (commonly preferred on shared HPC clusters), convert the .tar archive to an Apptainer .sif image and run the application using apptainer run. Follow the cluster’s resource allocation and job submission requirements. 
 
 <br>
 If running without Docker, please check /path/to/CellConPro/Code/process.sh to get the terminal commands for running CellConPro in either of the 3 modes.  
