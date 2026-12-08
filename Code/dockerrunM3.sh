@@ -2,29 +2,17 @@
 
 USE_CLUSTER=false
 
-DATA_DIR="$HOME/Desktop/Work/CODEX/Stanford50Markers/CellConProDocker/Data" #Data  directory
-MODE=1                   #1: SINGLE IMAGE SINGLE PAIR 2: FIND TOP CONTACTS 3: CASE vs CONTROL
-
+DATA_DIR="$HOME/Desktop/Work/Data"          #Data directory
 
 MEMORY="10g"
 DETACHED=false
 
-resolution=0.754             #ST50, App1, App2-0.754 UPMC-0.377 MmIF-0.274 microns/pixel
-
-
-DNA=HOECHST1
 scorethr=0.95
 
-
-## For Mode 1 or 3
+resolution=0.754             #microns/pixel
+DNA=HOECHST1
 C1=CD8
 C2=CD20
-
-## For Mode 1
-PORT=8001
-bfactor=2.0                 #brightness enhancement factor for visualization of contact patch
-
-
 
 
 
@@ -35,7 +23,7 @@ bfactor=2.0                 #brightness enhancement factor for visualization of 
 if [[ "$(uname -s)" == "Darwin" && "$(uname -m)" == "arm64" ]]; then
     export PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
 fi
-###add amd for cluster
+
 if [ "$DETACHED" = true ]; then
     DETACH_FLAG="-d"
 else
@@ -68,7 +56,7 @@ if [[ "$USE_CLUSTER" == "true" ]]; then
         -o "$CLUSTER_TAR" \
         "$CLUSTER_IMAGE" || exit $?
 
-    echo "Cluster image saved to: $CLUSTER_TAR"
+    echo "Image saved to: $CLUSTER_TAR"
     exit 0
 fi
 
@@ -95,46 +83,16 @@ echo "Building Docker image '$IMAGE_TAG' from $DOCKERFILE ..."
     .. || exit 1
 
 
-if  [[ "$MODE" == "1" ]]; then
-	$DOCKER_CMD run $DETACH_FLAG \
-      	$GPU_FLAG \
-      	-v "$DATA_DIR":/mnt/data \
-      	-p "$PORT":"$PORT" \
-      	-e MODE="$MODE" \
-      	-e SCORETHR="$scorethr" \
-      	-e RESOLUTION="$resolution" \
-      	-e DNA="$DNA" \
-      	-e C1="$C1" \
-      	-e C2="$C2" \
-      	-e CPORT="$PORT" \
-      	-e BFACTOR="$bfactor" \
-      	--memory="$MEMORY" \
-      	$IMAGE_TAG
-fi
 
-if  [[ "$MODE" == "2" ]]; then
-	$DOCKER_CMD run $DETACH_FLAG \
-      	$GPU_FLAG \
-      	-v "$DATA_DIR":/mnt/data \
-      	-e MODE="$MODE" \
-      	-e SCORETHR="$scorethr" \
-      	-e RESOLUTION="$resolution" \
-      	-e DNA="$DNA" \
-      	--memory="$MEMORY" \
-      	$IMAGE_TAG
-fi
-
-if  [[ "$MODE" == "3" ]]; then
-	$DOCKER_CMD run $DETACH_FLAG \
-      	$GPU_FLAG \
-      	-v "$DATA_DIR":/mnt/data \
-      	-e MODE="$MODE" \
-      	-e SCORETHR="$scorethr" \
-      	-e RESOLUTION="$resolution" \
-      	-e DNA="$DNA" \
-      	-e C1="$C1" \
-      	-e C2="$C2" \
-      	--memory="$MEMORY" \
-      	$IMAGE_TAG
-fi
+$DOCKER_CMD run $DETACH_FLAG \
+    $GPU_FLAG \
+    -v "$DATA_DIR":/mnt/data \
+    -e MODE=3 \
+    -e SCORETHR="$scorethr" \
+    -e RESOLUTION="$resolution" \
+    -e DNA="$DNA" \
+    -e C1="$C1" \
+    -e C2="$C2" \
+    --memory="$MEMORY" \
+    $IMAGE_TAG
 
