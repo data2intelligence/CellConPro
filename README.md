@@ -13,7 +13,10 @@ Mode 3: Compare case vs control conditions given a pair of proteins.
 
 ## Dependencies
 
-Docker must be installed and running. All required dependencies are included in the Docker image. If running without Docker, please check Dockerfile and requirements.txt for the list of dependencies. 
+Docker must be installed and running. All required dependencies are included in the Docker image. 
+
+<br>
+If running without Docker, please check Dockerfile and requirements.txt for the list of dependencies. 
 
 ## Tutorial:
 
@@ -135,11 +138,22 @@ Docker must be installed and running. All required dependencies are included in 
 
 ### Running on a GPU cluster
 
-If you want to run CellConPro in a Docker container on a cluster having a GPU, set USE_CLUSTER=true inside dockerrun.sh and the script will produce an exported archive of the DOCKER image in a .tar file. CellConPro can then be run using the .tar file on the cluster with Docker or Apptainer (commonly preferred on shared HPC clusters). 
+After downloading this CellConPro folder on a local machine, please download the trained model from this <a href="https://doi.org/10.5281/zenodo.23956805" target="_blank">Link</a> and put CellConPro.pth inside the Code folder of CellConPro. First, open a terminal on the local machine and navigate to the Code directory:
 
+  ```bash
+  cd /path/to/CellConPro/Code
+  ``` 
+  
+  To create a DOCKER image and export it as a .tar archive: 
+
+  ```bash
+  bash createtar.sh
+  ``` 
+
+  Next, transfer the cellconpro_gpu.tar file created in /path/to/CellConPro/Code to the GPU cluster. If Docker is supported, load the image with docker load and run the application using docker run. If Apptainer is supported (commonly preferred on shared HPC clusters), convert the archive to an Apptainer .sif image and run the application using apptainer run. Follow your cluster’s resource allocation and job submission requirements. 
 
 <br>
-Check process.sh to get the terminal commands for running CellConPro in either of the 3 modes without Docker.  
+If running without Docker, please check /path/to/CellConPro/Code/process.sh to get the terminal commands for running CellConPro in either of the 3 modes.  
 
 ## Contact
 

@@ -1,7 +1,5 @@
 #!/bin/bash
 
-USE_CLUSTER=false
-
 DATA_DIR="$HOME/Desktop/Work/Data"          #Data directory
 
 PORT=8001
@@ -42,37 +40,16 @@ else
     DOCKER_CMD=$(command -v docker)
 fi
 
-if [[ "$USE_CLUSTER" == "true" ]]; then
-    SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-    CLUSTER_IMAGE="cellconpro:gpu"
-    CLUSTER_TAR="$SCRIPT_DIR/cellconpro_gpu.tar"
-
-    "$DOCKER_CMD" buildx build \
-        --platform linux/amd64 \
-        -f "$SCRIPT_DIR/Dockerfile.gpu" \
-        -t "$CLUSTER_IMAGE" \
-        --load \
-        "$SCRIPT_DIR/.." || exit $?
-
-    "$DOCKER_CMD" save \
-        -o "$CLUSTER_TAR" \
-        "$CLUSTER_IMAGE" || exit $?
-
-    echo "Image saved to: $CLUSTER_TAR."
-    exit 0
-fi
 
 if command -v nvidia-smi &> /dev/null; then
     echo "NVIDIA GPU detected, using GPU Dockerfile"
     DOCKERFILE="Dockerfile.gpu"
     IMAGE_TAG="cellconpro:gpu"
-    IMAGE_TAR="cellconpro_gpu.tar"
     GPU_FLAG="--gpus all"
 else
     echo "No NVIDIA GPU detected, using CPU Dockerfile"
     DOCKERFILE="Dockerfile.cpu"
     IMAGE_TAG="cellconpro:cpu"
-    IMAGE_TAR="cellconpro_cpu.tar"
     GPU_FLAG=""
 fi
 
@@ -82,7 +59,7 @@ echo "Building Docker image '$IMAGE_TAG' from $DOCKERFILE ..."
 "$DOCKER_CMD" build \
     -f "$DOCKERFILE" \
     -t "$IMAGE_TAG" \
-    .. || exit 1
+    .. || exit $?
 
 
 
