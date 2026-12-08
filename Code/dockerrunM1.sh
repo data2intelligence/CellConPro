@@ -33,7 +33,7 @@ else
 fi
 
 if [ -n "$DOCKER_PATH" ]; then
-    DOCKER_CMD="$DOCKER_PATH"
+    DOCKER_CMD="$DOCKER_PATH"             # Executable location in DOCKER_PATH
 else
     if ! command -v docker &> /dev/null; then
         echo "Error: docker not found in PATH. Please install Docker Desktop (macOS/Windows) or Docker Engine (Linux)."

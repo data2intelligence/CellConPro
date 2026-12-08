@@ -30,8 +30,8 @@ Docker must be installed and running. All required dependencies are included in 
   - DATA_DIR to the local machine data directory to be mounted into the container
   - PORT for the local web viewer
   - scorethr for the CellConPro patch score threshold
-  - resolution for pixel resolution of input image
-  - DNA, C1 and C2 for cell nucleus staining and 2 channel names, matching with the word before first blank space in channelNames.txt name
+  - resolution for pixel resolution of input tif image
+  - DNA, C1 and C2 for one cell nucleus staining and 2 protein marker channels, matching with the word before first blank space in channelNames.txt name
   - bfactor for brightness enhancement in individual contact patch visualization in local web viewer
   - MEMORY for container memory limit
   - DETACHED for running container in background
@@ -61,11 +61,77 @@ Docker must be installed and running. All required dependencies are included in 
 
 #### Mode 2
 
-The local machine directory should have one or more multi-channel tif files and a file channelNames.txt which contains the names of the channels in order. The user can run this mode only on a selected set of channels provided in the file coreChannels.txt, whose names should be present in original channelNames.txt (matching with the first word before blank space). A blank or absent coreChannels.txt will run this mode for all possible protein pairs. You can use example files from the folder App1 inside downloaded sample data. Please set the resolution variable in dockerrun.sh accordingly. The variable DNA should point to the cell nucleus staining channel, present in channelNames.txt (matching with first word before blank space). The output files are saved in an output folder in the local machine directory. The first file is topcontacts.txt where heterotypic cell-cell contacts defined by protein pairs are listed in the order of their normalized outlier scores, computed combining the vertical deviation from the fitted trend and the local point sparsity. A permutation p value is also provided for each protein pair. The second file is topcontacts.tiff which shows the top 5 outliers in the log-log plot of mean CellConPro-predicted interaction probability versus mean product of individual protein marker occurrence probabilities.
+- **Prepare the model and data:** 
+  After downloading this CellConPro folder, please download the trained model and sample data (if required) from this <a href="https://doi.org/10.5281/zenodo.23956805" target="_blank">Link</a>. Put the downloaded model CellConPro.pth inside the Code folder of CellConPro. Select the files e.g. inside downloaded App1 sample data folder - one or more multi-channel tif files, a file channelNames.txt which contains the names of the channels in order, and a file coreChannels.txt which contains a selected set of protein marker channels (matching with the word before first blank space in channelNames.txt name), and put them in a local machine data directory, e.g. "$HOME/Desktop/Work/Data". A blank or absent coreChannels.txt will run this mode for all possible protein marker pairs.
+
+- **Set the variables:**
+  In the file /path/to/CellConPro/Code/dockerrunM2.sh, please set these variables:
+  
+  - DATA_DIR to the local machine data directory to be mounted into the container
+  - scorethr for the CellConPro patch score threshold
+  - resolution for pixel resolution of input tif images
+  - DNA for cell nucleus staining channel, matching with the word before first blank space in channelNames.txt name
+  - MEMORY for container memory limit
+  - DETACHED for running container in background
+
+- **Run the application:**
+  First, open a terminal on the machine and navigate to the Code directory:
+
+  ```bash
+  cd /path/to/CellConPro/Code
+  ``` 
+  
+  To run the application by creating a Docker image and starting a container: 
+
+  ```bash
+  bash dockerrunM2.sh
+  ``` 
+
+  The output files are saved in an output folder in the local machine data directory DATA_DIR. The first file is topcontacts.txt where heterotypic cell-cell contacts defined by protein pairs are listed in the order of their normalized outlier scores, computed combining the vertical deviation from the fitted trend and the local point sparsity. A permutation p value is also provided for each protein pair. The second file is topcontacts.tiff which shows the top 5 outliers in the log-log plot of mean CellConPro-predicted interaction probability versus mean product of individual protein marker occurrence probabilities.
+
+- **Stop the application:**
+  To delete the CellConPro Docker containers and their associated image 
+
+  ```bash
+  bash dockerstop.sh
+  ``` 
 
 #### Mode 3
 
-The local machine directory should have two or more multi-channel tif files, a file channelNames.txt which contains the names of the channels in order and another file labels.txt containing the binary labels of every sample in each row in the format SAMPLE:LABEL. You can use example files from the folder App2 inside downloaded sample data. Please set the resolution variable in dockerrun.sh accordingly. The other variables DNA, C1 and C2 should point to the cell nucleus staining and 2 channel names, present in channelNames.txt (matching with the first word before blank space). The output file casevcontrol.tiff is saved in an output folder in the local machine directory. It shows boxplots comparing the two groups of samples in terms of individual protein marker occurrence probabilities, protein co-occurrence probability, and CellConPro predicted interaction probability, along with the Wilcoxon rank-sum test p-value and Cohen's d effect size for each comparison.  
+- **Prepare the model and data:** 
+  After downloading this CellConPro folder, please download the trained model and sample data (if required) from this <a href="https://doi.org/10.5281/zenodo.23956805" target="_blank">Link</a>. Put the downloaded model CellConPro.pth inside the Code folder of CellConPro. Select the files e.g. inside downloaded App2 sample data folder - two or more multi-channel tif files, a file channelNames.txt which contains the names of the channels in order, and a file labels.txt containing the binary labels of every sample in each row in the format SAMPLE:LABEL, and put them in a local machine data directory, e.g. "$HOME/Desktop/Work/Data". 
+
+- **Set the variables:**
+  In the file /path/to/CellConPro/Code/dockerrunM3.sh, please set these variables:
+  
+  - DATA_DIR to the local machine data directory to be mounted into the container
+  - scorethr for the CellConPro patch score threshold
+  - resolution for pixel resolution of input tif images
+  - DNA, C1 and C2 for one cell nucleus staining and 2 protein marker channels, matching with the word before first blank space in channelNames.txt name
+  - MEMORY for container memory limit
+  - DETACHED for running container in background
+
+- **Run the application:**
+  First, open a terminal on the machine and navigate to the Code directory:
+
+  ```bash
+  cd /path/to/CellConPro/Code
+  ``` 
+  
+  To run the application by creating a Docker image and starting a container: 
+
+  ```bash
+  bash dockerrunM3.sh
+  ``` 
+
+  The output file is saved in an output folder in the local machine data directory DATA_DIR. The file casevcontrol.tiff shows boxplots comparing the two groups of samples in terms of individual protein marker occurrence probabilities, protein co-occurrence probability, and CellConPro predicted interaction probability, along with the two-sided Wilcoxon rank-sum test p-value and Cohen's d effect size for each comparison.  
+
+- **Stop the application:**
+  To delete the CellConPro Docker containers and their associated image 
+
+  ```bash
+  bash dockerstop.sh
+  ``` 
 
 ### Running on a GPU cluster
 
