@@ -4,11 +4,11 @@ CellConPro is a deep learning framework that detects contacts between two cells 
 
 There are 3 modes of running the provided code.
 
-Mode 1: Infer heterotypic contact patches for a pair of proteins in a single image and view the result in a web browser. 
+Mode 1: Infer heterotypic contact patches for a pair of protein markers in a single image and view the result in a web browser. 
 
-Mode 2: Find top contacts given a list of protein pairs.
+Mode 2: Find top heterotypic contacts.
 
-Mode 3: Compare case vs control conditions given a pair of proteins.
+Mode 3: Compare case vs control conditions given a pair of protein markers.
  
 
 ## Dependencies
