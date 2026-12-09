@@ -127,7 +127,7 @@ If running without Docker, please check Dockerfile and requirements.txt for the 
   bash dockerrunM3.sh
   ``` 
 
-  The output file is saved in an output folder in the local machine data directory DATA_DIR. The file casevcontrol.tiff shows boxplots comparing the two groups of samples in terms of individual protein marker occurrence probabilities, protein co-occurrence probability, and CellConPro predicted interaction probability, along with the two-sided Wilcoxon rank-sum test p-value and Cohen's d effect size for each comparison.  
+  The output file is saved in an output folder in the local machine data directory DATA_DIR. The file casevcontrol.tiff shows boxplots comparing the two groups of samples in terms of individual protein marker occurrence probabilities, protein co-occurrence probability, and CellConPro-predicted interaction probability, along with the two-sided Wilcoxon rank-sum test p-value and Cohen's d effect size for each comparison.  
 
 - **Stop the application:**
   To delete the CellConPro Docker containers and their associated image 

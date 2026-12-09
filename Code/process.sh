@@ -18,8 +18,8 @@ if  [[ "$MODE" == "1" ]]; then
     vips dzsave "$FILE" "$OUT" --layout dz --suffix .jpg[Q=100]
     cp -r $OPENSEADRAGON_DIR $INPUT_DIR/output/
 
-    echo "Displaying image on localhost:$CPORT"
-    echo "First establish ssh tunnel if running on cluster"
+    echo "If running on a cluster, establish an ssh tunnel from your local machine to access the viewer"
+    echo "Displaying image on http://localhost:$CPORT"
     python3 -m http.server $CPORT --directory $INPUT_DIR/output
 fi
 

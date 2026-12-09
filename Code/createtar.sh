@@ -30,6 +30,6 @@ IMAGE_TAR="cellconpro_gpu.tar"
     -o "$IMAGE_TAR" \
     "$IMAGE_TAG" || exit $?
 
-echo "Docker image saved to: $IMAGE_TAR."
+echo "Docker image saved as: $IMAGE_TAR."
 
-
+"$DOCKER_CMD" image rm "$IMAGE_TAG"
