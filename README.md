@@ -28,7 +28,7 @@ If running without Docker, please check Dockerfile and requirements.txt for the 
   After downloading this CellConPro folder, please download the trained model and sample data (if required) from this <a href="https://zenodo.org/records/23956805?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjY5NTRlNDlkLTY2MzMtNDM4OC05MWQzLTZiNmY2MmFkYzgwYiIsImRhdGEiOnt9LCJyYW5kb20iOiIwMmFjYzg0YWI1YWVlNmZmMGNjZWFjM2Q5ZDY0NDQ2NiJ9.sQZmLPIqa7xIv_ACecd0dO-qIRO1_UapYpna2_BmJQ1G68-db_9balaV_iX_zY7enPi2a_b1bjXG6Y_nmkTTFw" target="_blank">Link</a>. Put the downloaded model CellConPro.pth inside the Code folder of CellConPro. Select the files e.g. inside downloaded ST50 sample data folder - one multi-channel tif file and one channelNames.txt file which contains the names of the channels in order, and put them in a local machine data directory, e.g. "$HOME/Desktop/Work/Data".
 
 - **Set the variables:**
-  In the file /path/to/CellConPro/Code/dockerrunM1.sh, please set these variables:
+  Please skip this step to run in default settings, otherwise change these variables accordingly in the file /path/to/CellConPro/Code/dockerrunM1.sh:
   
   - DATA_DIR to the local machine data directory to be mounted into the Docker container
   - PORT for the local web viewer
@@ -68,7 +68,7 @@ If running without Docker, please check Dockerfile and requirements.txt for the 
   After downloading this CellConPro folder, please download the trained model and sample data (if required) from this <a href="https://zenodo.org/records/23956805?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjY5NTRlNDlkLTY2MzMtNDM4OC05MWQzLTZiNmY2MmFkYzgwYiIsImRhdGEiOnt9LCJyYW5kb20iOiIwMmFjYzg0YWI1YWVlNmZmMGNjZWFjM2Q5ZDY0NDQ2NiJ9.sQZmLPIqa7xIv_ACecd0dO-qIRO1_UapYpna2_BmJQ1G68-db_9balaV_iX_zY7enPi2a_b1bjXG6Y_nmkTTFw" target="_blank">Link</a>. Put the downloaded model CellConPro.pth inside the Code folder of CellConPro. Select the files e.g. inside downloaded App1 sample data folder - one or more multi-channel tif files, a file channelNames.txt which contains the names of the channels in order, and a file coreChannels.txt which contains a selected set of protein marker channels (matching with the word before first blank space in channelNames.txt name), and put them in a local machine data directory, e.g. "$HOME/Desktop/Work/Data". A blank or absent coreChannels.txt will run this mode for all possible protein marker pairs.
 
 - **Set the variables:**
-  In the file /path/to/CellConPro/Code/dockerrunM2.sh, please set these variables:
+  Please skip this step to run in default settings, otherwise change these variables accordingly in the file /path/to/CellConPro/Code/dockerrunM2.sh:
   
   - DATA_DIR to the local machine data directory to be mounted into the Docker container
   - scorethr for the CellConPro patch score threshold
@@ -105,7 +105,7 @@ If running without Docker, please check Dockerfile and requirements.txt for the 
   After downloading this CellConPro folder, please download the trained model and sample data (if required) from this <a href="https://zenodo.org/records/23956805?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjY5NTRlNDlkLTY2MzMtNDM4OC05MWQzLTZiNmY2MmFkYzgwYiIsImRhdGEiOnt9LCJyYW5kb20iOiIwMmFjYzg0YWI1YWVlNmZmMGNjZWFjM2Q5ZDY0NDQ2NiJ9.sQZmLPIqa7xIv_ACecd0dO-qIRO1_UapYpna2_BmJQ1G68-db_9balaV_iX_zY7enPi2a_b1bjXG6Y_nmkTTFw" target="_blank">Link</a>. Put the downloaded model CellConPro.pth inside the Code folder of CellConPro. Select the files e.g. inside downloaded App2 sample data folder - two or more multi-channel tif files, a file channelNames.txt which contains the names of the channels in order, and a file labels.txt containing the binary labels of every sample in each row in the format SAMPLE:LABEL, and put them in a local machine data directory, e.g. "$HOME/Desktop/Work/Data". 
 
 - **Set the variables:**
-  In the file /path/to/CellConPro/Code/dockerrunM3.sh, please set these variables:
+  Please skip this step to run in default settings, otherwise change these variables accordingly in the file /path/to/CellConPro/Code/dockerrunM3.sh:
   
   - DATA_DIR to the local machine data directory to be mounted into the Docker container
   - scorethr for the CellConPro patch score threshold
