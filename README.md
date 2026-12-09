@@ -2,7 +2,7 @@
 
 CellConPro is a deep learning framework that detects contacts between two cells expressing distinct proteins in multiplexed proteomic images. Users can input multi-channel images accompanied by channel files and the output are the heterotypic contact patches inferred using CellConPro. 
 
-There are 3 modes of running the provided code.
+There are 3 modes of running the provided code:
 
 Mode 1: Infer heterotypic contact patches for a pair of protein markers in a single image and view the result in a web browser. 
 
@@ -56,7 +56,7 @@ If running without Docker, please check Dockerfile and requirements.txt for the 
 
 - **Stop the application:**
   When running with default DETACHED=false, press Ctrl+C in the terminal to stop the application and return to the command prompt.
-  To delete the CellConPro Docker containers and their associated image 
+  To delete the CellConPro Docker containers and their associated image: 
 
   ```bash
   bash dockerstop.sh
@@ -93,7 +93,7 @@ If running without Docker, please check Dockerfile and requirements.txt for the 
   The output files are saved in an output folder in the local machine data directory DATA_DIR. The first file is topcontacts.txt where heterotypic cell-cell contacts defined by protein pairs are listed in the order of their normalized outlier scores, computed combining the vertical deviation from the fitted trend and the local point sparsity. A permutation p value is also provided for each protein pair. The second file is topcontacts.tiff which shows the top 5 outliers in the log-log plot of mean CellConPro-predicted interaction probability versus mean product of individual protein marker occurrence probabilities.
 
 - **Stop the application:**
-  To delete the CellConPro Docker containers and their associated image 
+  To delete the CellConPro Docker containers and their associated image: 
 
   ```bash
   bash dockerstop.sh
@@ -130,7 +130,7 @@ If running without Docker, please check Dockerfile and requirements.txt for the 
   The output file is saved in an output folder in the local machine data directory DATA_DIR. The file casevcontrol.tiff shows boxplots comparing the two groups of samples in terms of individual protein marker occurrence probabilities, protein co-occurrence probability, and CellConPro-predicted interaction probability, along with the two-sided Wilcoxon rank-sum test p-value and Cohen's d effect size for each comparison.  
 
 - **Stop the application:**
-  To delete the CellConPro Docker containers and their associated image 
+  To delete the CellConPro Docker containers and their associated image: 
 
   ```bash
   bash dockerstop.sh
